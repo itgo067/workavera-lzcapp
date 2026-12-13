@@ -1,0 +1,55 @@
+application:
+  subdomain: workavera
+  multi_instance: false
+  background_task: false
+  oidc_redirect_path: /api/lazycat/oidc/callback
+  routes:
+    - /=http://web:8090/
+  injects:
+    - id: open-save-chooser
+      on: browser
+      when:
+        - /*
+      do:
+        - src: file:///lzcapp/pkg/content/lazycat-injects/lzc-file-chooser-inject.js
+          params:
+            diskRoot: /_lzc/files/home
+            fallbackMime: application/octet-stream
+            locale: zh-CN
+            text:
+              openTitle: 打开
+              saveTitle: 保存
+              openLocal: 从本地打开
+              openLazyCat: 从懒猫微服打开
+              saveLocal: 保存至本地
+              saveLazyCat: 保存至懒猫微服
+              cancel: 取消
+            hooks:
+              fileSystemAccess: true
+              fileInput: true
+
+services:
+  web:
+    user: root
+    # upstream: ghcr.io/itgo067/workavera:0.3.0
+    # 这行由 lazycat-github-action 按 package.yml.version 自动改写为懒猫仓镜像地址。
+    image: registry.lazycat.cloud/u34886459/mint13/workavera:0.3.0
+    environment:
+      - WORKAVERA_INITIAL_USER_EMAIL={{ index .U "initial_user_email" }}
+      - WORKAVERA_INITIAL_USER_PASSWORD={{ index .U "initial_user_password" }}
+      - WORKAVERA_INITIAL_USER_NAME={{ index .U "initial_user_name" }}
+      - LAZYCAT_AUTH_OIDC_CLIENT_ID=${LAZYCAT_AUTH_OIDC_CLIENT_ID}
+      - LAZYCAT_AUTH_OIDC_CLIENT_SECRET=${LAZYCAT_AUTH_OIDC_CLIENT_SECRET}
+      - LAZYCAT_AUTH_OIDC_AUTH_URI=${LAZYCAT_AUTH_OIDC_AUTH_URI}
+      - LAZYCAT_AUTH_OIDC_TOKEN_URI=${LAZYCAT_AUTH_OIDC_TOKEN_URI}
+      - LAZYCAT_AUTH_OIDC_USERINFO_URI=${LAZYCAT_AUTH_OIDC_USERINFO_URI}
+    binds:
+      - /lzcapp/var/pb_data:/app/pb_data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q -O /dev/null http://127.0.0.1:8090/api/health || exit 1
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s

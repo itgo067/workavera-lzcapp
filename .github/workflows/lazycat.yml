@@ -1,0 +1,28 @@
+name: LazyCat LPK
+
+on:
+  schedule:
+    # 每周二 06:23 UTC 检查镜像新版本
+    - cron: '23 6 * * 2'
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 'check / build / publish-official'
+        required: false
+        default: 'publish-official'
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  lazycat:
+    uses: ca-x/lazycat-github-action/.github/workflows/lazycat.yml@v1
+    with:
+      config: .github/lazycat-action.yml
+      operation: ${{ inputs.operation || 'auto' }}
+    secrets: inherit
