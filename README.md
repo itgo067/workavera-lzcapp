@@ -48,3 +48,19 @@ lzc-cli project build      # 产出 dist/workavera.lpk（镜像地址需手动�
 ```
 
 > 正式发版不要用本地构建：镜像地址与版本号由 Action 统一处理，避免 manifest 与镜像不一致。
+
+## 踩过的坑（复制模板时注意）
+
+1. **`secrets: inherit` 不会把 Secret 传给跨仓库的 reusable workflow** —— 必须在 `jobs.<id>.secrets` 里显式映射：
+   ```yaml
+   secrets:
+     LZC_API_TOKEN: ${{ secrets.LZC_API_TOKEN }}
+   ```
+   否则 Action 里拿到空值，报 `STORE_AUTH_FAILED ... UNAUTHENTICATED`。
+
+2. **`stores.official.application` 里写 `support_pc: true` 必须同时给至少 2 张截图**，否则配置校验直接失败（`CONFIG_INVALID`，日志里只有一句 `unable to load Action configuration`，没有字段提示）。
+   应用已在商店审核通过时，**整个 `application` 块可以省略** —— Action 不会重复上传已批准的信息，只在首次提交时才需要它。
+
+3. **`operation: auto` 才会按镜像版本源自动 bump**；`publish-official` 是显式操作，用当前 `package.yml.version` 直接提交，若该版本已存在会被商店拒绝。
+
+4. **本地能自查配置**：克隆 `ca-x/lazycat-github-action`，用 `internal/config.Load` 跑一遍就能拿到字段级错误（CI 日志里只给错误码）。
