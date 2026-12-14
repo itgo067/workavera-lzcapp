@@ -27,13 +27,12 @@ application:
             hooks:
               fileSystemAccess: true
               fileInput: true
-
 services:
   web:
     user: root
-    # upstream: ghcr.io/itgo067/workavera:0.3.0
+    # upstream: ghcr.io/itgo067/workavera:0.3.1
     # 这行由 lazycat-github-action 按 package.yml.version 自动改写为懒猫仓镜像地址。
-    image: registry.lazycat.cloud/u34886459/mint13/workavera:0.3.0
+    image: registry.lazycat.cloud/u34886459/itgo067/workavera:7855d152387309b1
     environment:
       - WORKAVERA_INITIAL_USER_EMAIL={{ index .U "initial_user_email" }}
       - WORKAVERA_INITIAL_USER_PASSWORD={{ index .U "initial_user_password" }}

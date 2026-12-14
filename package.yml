@@ -1,12 +1,11 @@
 package: cloud.lazycat.app.workavera
-version: 0.3.0
+version: 0.3.1
 name: Workavera
 description: Self-hosted AI team workspace that combines chat, documents, boards, calendar, reading list, contacts, and permission-aware AI tools in one PocketBase-backed application.
 author: xusenlin
 license: Apache-2.0
 homepage: https://github.com/xusenlin/workavera
 min_os_version: 1.5.0
-
 locales:
   zh:
     name: Workavera
@@ -14,7 +13,6 @@ locales:
   en:
     name: Workavera
     description: Self-hosted AI team workspace with chat, docs, board, calendar, reading, contacts, and permission-aware AI tools.
-
 permissions:
   required:
     - net.internet
