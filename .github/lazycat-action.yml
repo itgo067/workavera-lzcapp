@@ -34,17 +34,3 @@ stores:
     enabled: true
     create_if_missing: true
     skip_if_version_exists: true
-    changelog_locales: [zh, en]
-    application:
-      language: zh
-      name: Workavera
-      brief: 自托管 AI 团队工作台
-      description: |
-        Workavera 把聊天、文档、看板、日历、稍后读、联系人和权限感知的 AI 工具
-        整合在一个 PocketBase 应用里，数据全部保存在自己的微服上。
-        支持懒猫账户免密登录（OIDC），也保留自带的账号密码登录。
-      keywords: 团队协作, 文档, 看板, 知识库, AI 助手, PocketBase, 自托管
-      source: https://github.com/xusenlin/workavera
-      source_author: xusenlin
-      support_pc: true
-      support_mobile: false
