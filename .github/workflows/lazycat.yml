@@ -11,7 +11,7 @@ on:
       operation:
         description: 'check / build / publish-official'
         required: false
-        default: 'publish-official'
+        default: 'auto'
         type: string
 
 permissions:
